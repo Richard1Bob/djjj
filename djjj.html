@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于戴鹃的重大科学发现</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Zcool+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Zcool KuaiLe', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fce7f3; /* Pink-100 */
+            background-image: radial-gradient(#fbcfe8 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .piggy-bounce {
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .spin-slow {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            animation: fall linear forwards;
+            z-index: 50;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+
+        .hidden-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .visible-section {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Container -->
+    <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border-4 border-pink-300 relative">
+        
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-pink-200 rounded-full blur-xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 -mb-4 -ml-4 w-24 h-24 bg-yellow-200 rounded-full blur-xl opacity-50"></div>
+
+        <!-- Stage 1: The Intro -->
+        <div id="stage-1" class="p-8 text-center space-y-6">
+            <h1 class="text-3xl font-bold text-pink-600 mb-2">⚠️ 重大独家新闻</h1>
+            <p class="text-gray-600 text-lg">经过大数据分析与长期观察，<br>我们破解了关于 <span class="font-bold text-pink-500">戴鹃</span> 的终极秘密。</p>
+            <div class="py-6">
+                <span class="text-6xl">🕵️‍♀️</span>
+            </div>
+            <button onclick="revealSecret()" class="w-full bg-gradient-to-r from-pink-400 to-pink-600 hover:from-pink-500 hover:to-pink-700 text-white font-bold py-4 px-6 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 text-xl">
+                点击揭晓真相
+            </button>
+        </div>
+
+        <!-- Stage 2: The Reveal & Evidence -->
+        <div id="stage-2" class="hidden-section p-6 text-center space-y-6">
+            <h2 class="text-2xl font-bold text-gray-800">经鉴定，戴鹃的真实身份是...</h2>
+            
+            <div class="relative py-4">
+                <div class="text-9xl piggy-bounce drop-shadow-lg cursor-pointer hover:scale-110 transition">🐷</div>
+                <div class="absolute top-0 right-10 bg-yellow-400 text-yellow-900 text-xs font-bold px-2 py-1 rounded-full transform rotate-12 shadow-md">超可爱版</div>
+            </div>
+
+            <h3 class="text-3xl font-extrabold text-pink-600">一只可爱的小猪猪！</h3>
+
+            <!-- Evidence Cards -->
+            <div class="grid grid-cols-2 gap-3 text-left mt-4">
+                <div class="bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-sm">
+                    <div class="text-2xl mb-1">🛌</div>
+                    <h4 class="font-bold text-pink-800 text-sm">证据一：能睡</h4>
+                    <p class="text-xs text-gray-500">不管是周末还是周一，只要有床就能秒睡。</p>
+                </div>
+                <div class="bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-sm">
+                    <div class="text-2xl mb-1">🍟</div>
+                    <h4 class="font-bold text-pink-800 text-sm">证据二：爱吃</h4>
+                    <p class="text-xs text-gray-500">嘴巴永远处于咀嚼状态，看到好吃的走不动道。</p>
+                </div>
+                <div class="bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-sm">
+                    <div class="text-2xl mb-1">🥺</div>
+                    <h4 class="font-bold text-pink-800 text-sm">证据三：呆萌</h4>
+                    <p class="text-xs text-gray-500">主要表现为偶尔的迷糊和持续的可爱。</p>
+                </div>
+                <div class="bg-pink-50 p-3 rounded-xl border border-pink-100 shadow-sm">
+                    <div class="text-2xl mb-1">😤</div>
+                    <h4 class="font-bold text-pink-800 text-sm">证据四：哼哼</h4>
+                    <p class="text-xs text-gray-500">撒娇的时候会发出类似小猪的可爱声音。</p>
+                </div>
+            </div>
+
+            <div class="pt-4 space-y-3">
+                <p class="text-gray-700 font-bold">戴鹃，你承认这个事实吗？</p>
+                <div class="flex justify-center gap-4 relative h-16">
+                    <button onclick="acceptFate()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-xl shadow-md transform transition hover:scale-105 z-10">
+                        我承认 🙋‍♀️
+                    </button>
+                    <button id="denyBtn" onmouseover="moveButton()" onclick="moveButton()" class="bg-gray-300 text-gray-500 font-bold py-2 px-6 rounded-xl shadow-md absolute transition-all duration-200">
+                        我不承认 🙅‍♀️
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage 3: Certification -->
+        <div id="stage-3" class="hidden-section p-8 text-center">
+            <div class="border-4 border-double border-yellow-400 p-6 rounded-xl bg-yellow-50 relative">
+                <!-- Stamp -->
+                <div class="absolute top-2 right-2 border-4 border-red-500 text-red-500 rounded-full w-24 h-24 flex items-center justify-center font-bold text-xl opacity-80 transform rotate-12" style="border-radius: 50%;">
+                    盖章<br>认证
+                </div>
+
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">🏆 官方认证证书</h2>
+                <p class="text-gray-600 mb-2">兹证明</p>
+                <h3 class="text-4xl font-bold text-pink-600 mb-2 font-serif">戴鹃</h3>
+                <p class="text-gray-600 mb-4">是全宇宙最可爱、最迷人的</p>
+                <div class="text-6xl mb-4">👑🐷👑</div>
+                <p class="text-gray-600">特发此证，终身有效！</p>
+                <div class="mt-6 text-xs text-gray-400">
+                    发证机构：可爱生物保护协会<br>
+                    日期：<span id="date"></span>
+                </div>
+            </div>
+            
+            <button onclick="copyLink()" class="mt-6 text-pink-500 hover:text-pink-700 underline text-sm">
+                分享给其他朋友评评理
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-black/70 text-white px-4 py-2 rounded-full text-sm opacity-0 transition-opacity duration-300 pointer-events-none">
+        链接已复制！
+    </div>
+
+    <script>
+        // Set current date
+        const now = new Date();
+        document.getElementById('date').innerText = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+
+        function revealSecret() {
+            document.getElementById('stage-1').style.display = 'none';
+            const stage2 = document.getElementById('stage-2');
+            stage2.classList.remove('hidden-section');
+            stage2.classList.add('visible-section');
+            createConfetti(10);
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('denyBtn');
+            const container = btn.parentElement;
+            
+            // Calculate random position within the container bounds
+            // Since container is relative and fixed height, we move btn absolutely
+            // Just move it slightly randomly left/right/up/down to be annoying but reachable-ish (or completely unreachable)
+            
+            // Let's make it completely unreachable within screen mostly
+            const x = (Math.random() - 0.5) * 200; 
+            const y = (Math.random() - 0.5) * 200;
+
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            
+            // Change text occasionally
+            const texts = ["点不到", "略略略", "想得美", "放弃吧", "我是猪", "承认吧"];
+            btn.innerText = texts[Math.floor(Math.random() * texts.length)];
+            btn.classList.replace('bg-gray-300', 'bg-red-400');
+            btn.classList.replace('text-gray-500', 'text-white');
+        }
+
+        function acceptFate() {
+            document.getElementById('stage-2').style.display = 'none';
+            const stage3 = document.getElementById('stage-3');
+            stage3.classList.remove('hidden-section');
+            stage3.classList.add('visible-section');
+            createConfetti(100);
+            
+            // Play a little sound if possible (browsers block autoplay usually, but on click it works)
+            // Using a simple oscillator beep is not cute, so we skip audio to keep it simple/quiet.
+        }
+
+        function createConfetti(amount) {
+            const colors = ['#ec4899', '#f472b6', '#fbbf24', '#60a5fa', '#34d399'];
+            
+            for (let i = 0; i < amount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.opacity = Math.random();
+                
+                document.body.appendChild(confetti);
+
+                // Remove after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        function copyLink() {
+            const dummy = document.createElement('input');
+            document.body.appendChild(dummy);
+            dummy.value = window.location.href;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
